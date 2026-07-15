@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id" data-lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="meta_title">Deep Frame Bali | Fotografi & Videografi Bawah Laut Premium di Bali</title>
+<meta name="description" data-i18n="meta_desc" content="Fotografi bawah laut premium di Bali untuk pasangan, honeymoon, keluarga, dan penyelam. Hasil sinematik, tim profesional, booking via WhatsApp.">
+<link rel="canonical" href="https://deepframebali.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deep Frame Bali | Underwater Photography & Videography">
+<meta property="og:description" content="Luxury underwater photography & videography in Bali — couples, honeymoon, family, scuba & freediving.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1708649290066-5f617003b93f?w=1200&q=85&auto=format&fit=crop">
+<meta property="og:url" content="https://deepframebali.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deep Frame Bali | Underwater Photography & Videography">
+<meta name="twitter:description" content="Luxury underwater photography & videography in Bali — couples, honeymoon, family, scuba & freediving.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1708649290066-5f617003b93f?w=1200&q=85&auto=format&fit=crop">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0057B8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%230057B8%22/><path d=%22M20 55 Q35 40 50 55 T80 55%22 stroke=%22%232CC5FF%22 stroke-width=%228%22 fill=%22none%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Deep Frame Bali",
+  "image": "https://images.unsplash.com/photo-1708649290066-5f617003b93f?w=1200&q=85&auto=format&fit=crop",
+  "description": "Premium underwater photography and videography studio in Bali for couples, honeymoon, family, scuba diving and freediving sessions.",
+  "priceRange": "$$$",
+  "telephone": "+6287862770959",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bali",
+    "addressCountry": "ID"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": -8.6478, "longitude": 115.1385 },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "214" },
+  "sameAs": ["https://instagram.com/deepframebali"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Berapa lama sesi pemotretan bawah laut?","acceptedAnswer":{"@type":"Answer","text":"Sesi standar berlangsung 60-90 menit di dalam air, ditambah briefing keselamatan sebelum mulai."}},
+    {"@type":"Question","name":"Apakah pemula bisa ikut tanpa bisa menyelam?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Paket kami tersedia untuk freediving ringan tanpa sertifikasi, dengan pendamping profesional di dalam air."}}
+  ]
+}
+</script>
+<style>
+:root{
+  --deep:#0057B8;
+  --aqua:#2CC5FF;
+  --sky:#EAF8FF;
+  --white:#FFFFFF;
+  --turquoise:#14B8A6;
+  --ink:#04162B;
+  --glass:rgba(255,255,255,0.14);
+  --glass-border:rgba(255,255,255,0.35);
+  --glass-dark:rgba(4,22,43,0.35);
+  --font-display:'Plus Jakarta Sans',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--white);
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+.container{max-width:1240px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:-0.02em;}
+
+/* ===== Caustic light signature background ===== */
+.caustics{
+  position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.5;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(44,197,255,0.08), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(0,87,184,0.08), transparent 40%);
+  mix-blend-mode:multiply;
+}
+
+/* ===== Reveal animation ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none;}
+}
+
+/* ===== Header ===== */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 0;
+  transition:background .4s ease, backdrop-filter .4s ease, padding .4s ease, box-shadow .4s ease;
+}
+header.scrolled{
+  background:rgba(255,255,255,0.72);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  padding:12px 0;
+  box-shadow:0 8px 30px rgba(4,22,43,0.06);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--white);display:flex;align-items:center;gap:10px;transition:color .4s ease;}
+.logo svg{flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.25));transition:filter .4s ease;}
+.logo-word em{font-style:normal;font-weight:500;opacity:.75;margin-left:2px;}
+header.scrolled .logo{color:var(--deep);}
+header.scrolled .logo svg{filter:none;}
+header.scrolled .logo svg stop:first-child{stop-color:#0057B8;}
+header.scrolled .logo svg stop:last-child{stop-color:#2CC5FF;}
+nav ul{list-style:none;display:flex;gap:34px;align-items:center;}
+nav a{font-size:0.92rem;font-weight:500;color:var(--white);opacity:.9;transition:opacity .4s ease, color .4s ease;}
+header.scrolled nav a{color:var(--ink);}
+nav a:hover{opacity:1;}
+.nav-cta{
+  padding:11px 22px;border-radius:100px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  backdrop-filter:blur(10px);
+  color:var(--white)!important;font-weight:600;font-size:0.88rem;
+  transition:all .3s ease;
+}
+header.scrolled .nav-cta{background:var(--deep);border-color:var(--deep);color:var(--white)!important;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,87,184,0.3);}
+.burger{display:none;flex-direction:column;gap:5px;background:none;width:28px;z-index:110;position:relative;}
+.burger span{width:24px;height:2px;background:var(--white);transition:.3s;transform-origin:center;}
+header.scrolled .burger span{background:var(--ink);}
+.burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.burger.active span:nth-child(2){opacity:0;}
+.burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.burger.active span{background:var(--ink)!important;}
+.mobile-nav-overlay{
+  position:fixed;inset:0;background:rgba(2,10,25,0.45);z-index:98;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.mobile-nav-overlay.open{opacity:1;pointer-events:auto;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(0,20,46,0.55), rgba(0,40,90,0.65)),
+    url('https://images.unsplash.com/photo-1708649290066-5f617003b93f?w=2400&q=85&auto=format&fit=crop') center/cover no-repeat;
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 40%, var(--white) 100%);
+}
+.ripple{
+  position:absolute;inset:0;
+  background:repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 2px, transparent 3px, transparent 40px);
+  animation:rippleMove 18s linear infinite;
+  opacity:.4;
+}
+@keyframes rippleMove{0%{transform:scale(1) rotate(0deg);}100%{transform:scale(1.3) rotate(8deg);}}
+.hero-content{position:relative;z-index:2;color:var(--white);max-width:760px;padding-top:80px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:100px;
+  background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(10px);
+  font-size:0.82rem;font-weight:600;letter-spacing:0.02em;margin-bottom:24px;
+}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.2rem);font-weight:800;line-height:1.08;margin-bottom:22px;}
+.hero p.sub{font-size:1.15rem;line-height:1.6;opacity:.92;max-width:560px;margin-bottom:36px;font-weight:400;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn{
+  padding:16px 30px;border-radius:100px;font-weight:600;font-size:0.95rem;
+  display:inline-flex;align-items:center;gap:8px;transition:all .3s cubic-bezier(.2,.7,.2,1);
+}
+.btn-primary{background:var(--white);color:var(--deep);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,0.25);}
+.btn-glass{background:var(--glass);border:1px solid var(--glass-border);color:var(--white);backdrop-filter:blur(10px);}
+.btn-glass:hover{background:rgba(255,255,255,0.24);transform:translateY(-3px);}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;color:var(--white);opacity:.75;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.75rem;letter-spacing:.08em;}
+.scroll-cue .line{width:1px;height:34px;background:rgba(255,255,255,.6);position:relative;overflow:hidden;}
+.scroll-cue .line::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--white);animation:dropline 2.2s ease-in-out infinite;}
+@keyframes dropline{0%{top:-100%;}100%{top:100%;}}
+
+/* ===== Section basics ===== */
+section{position:relative;z-index:1;padding:110px 0;scroll-margin-top:90px;}
+#home{scroll-margin-top:0;}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head .tag{color:var(--deep);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;display:block;}
+.section-head h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;line-height:1.15;margin-bottom:16px;}
+.section-head p{color:#4b5f74;font-size:1.05rem;line-height:1.6;}
+.bg-sky{background:var(--sky);}
+
+/* ===== About ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.about-img{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(0,87,184,0.18);}
+.about-img img{aspect-ratio:4/5;object-fit:cover;}
+.about-badge{
+  position:absolute;bottom:20px;left:20px;right:20px;
+  background:var(--glass-dark);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:18px;padding:18px 22px;color:var(--white);
+  display:flex;justify-content:space-between;
+}
+.about-badge b{font-size:1.6rem;font-family:var(--font-display);display:block;}
+.about-badge span{font-size:.78rem;opacity:.85;}
+.highlight-list{list-style:none;margin-top:26px;display:grid;gap:14px;}
+.highlight-list li{display:flex;gap:12px;align-items:flex-start;font-size:1rem;color:#26384a;}
+.highlight-list .check{
+  width:22px;height:22px;border-radius:50%;background:var(--turquoise);color:var(--white);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;margin-top:2px;
+}
+
+/* ===== Services ===== */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.svc-card{
+  background:var(--white);border:1px solid #e6eef5;border-radius:22px;padding:32px 26px;
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,87,184,0.12);border-color:transparent;}
+.svc-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,var(--deep),var(--aqua));
+  display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.3rem;margin-bottom:18px;
+}
+.svc-card h3{font-size:1.1rem;margin-bottom:8px;}
+.svc-card p{font-size:.92rem;color:#5a6b7c;line-height:1.55;margin-bottom:16px;}
+.svc-link{font-size:.85rem;font-weight:700;color:var(--deep);}
+
+/* ===== Stats ===== */
+.stats{background:linear-gradient(120deg,var(--deep),#003a80);color:var(--white);border-radius:32px;padding:60px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+.stats .num{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:var(--aqua);}
+.stats .lbl{font-size:.85rem;opacity:.85;margin-top:6px;}
+
+/* ===== Portfolio ===== */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
+.filter-btn{padding:10px 20px;border-radius:100px;border:1px solid #dde7ef;font-size:.85rem;font-weight:600;color:#41546a;transition:.3s;}
+.filter-btn.active,.filter-btn:hover{background:var(--deep);color:var(--white);border-color:var(--deep);}
+.masonry{columns:3 220px;column-gap:16px;}
+.masonry .item{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;}
+.masonry .item img{width:100%;transition:transform .5s ease;}
+.masonry .item:hover img{transform:scale(1.08);}
+.masonry .item .cap{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(0deg,rgba(0,10,30,.75),transparent);color:var(--white);font-size:.82rem;font-weight:600;opacity:0;transition:.3s;}
+.masonry .item:hover .cap{opacity:1;}
+.lightbox{position:fixed;inset:0;background:rgba(2,10,25,0.92);z-index:200;display:none;align-items:center;justify-content:center;padding:40px;}
+.lightbox.open{display:flex;}
+.lightbox img{max-height:86vh;border-radius:14px;}
+.lightbox .close{position:absolute;top:26px;right:30px;color:var(--white);font-size:1.8rem;}
+
+/* ===== Packages ===== */
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.pkg-card{border-radius:26px;padding:36px 30px;border:1px solid #e6eef5;position:relative;transition:.35s;}
+.pkg-card.featured{background:linear-gradient(160deg,var(--deep),#013b81);color:var(--white);transform:scale(1.04);box-shadow:0 30px 60px rgba(0,87,184,0.25);}
+.pkg-card:not(.featured):hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,87,184,0.1);}
+.pkg-tag{position:absolute;top:-14px;right:26px;background:var(--turquoise);color:var(--white);font-size:.72rem;font-weight:700;padding:6px 14px;border-radius:100px;}
+.pkg-card h3{font-size:1.25rem;margin-bottom:6px;}
+.pkg-price{font-family:var(--font-display);font-size:2.2rem;font-weight:800;margin:14px 0;}
+.pkg-price span{font-size:.9rem;font-weight:500;opacity:.7;}
+.pkg-feats{list-style:none;margin:20px 0 28px;display:grid;gap:11px;font-size:.9rem;}
+.pkg-feats li{display:flex;gap:10px;align-items:flex-start;}
+.pkg-card .btn-primary{width:100%;justify-content:center;background:var(--deep);color:var(--white);}
+.pkg-card.featured .btn-primary{background:var(--white);color:var(--deep);}
+
+/* ===== Testimonials ===== */
+.testi-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;}
+.testi-track::-webkit-scrollbar{height:6px;}
+.testi-track::-webkit-scrollbar-thumb{background:#cfe0ee;border-radius:10px;}
+.testi-card{
+  scroll-snap-align:start;flex:0 0 340px;
+  background:var(--sky);border-radius:22px;padding:28px;
+}
+.testi-stars{color:#f5a623;margin-bottom:12px;font-size:.9rem;}
+.testi-card p{font-size:.95rem;line-height:1.6;color:#2a3c4d;margin-bottom:20px;}
+.testi-who{display:flex;align-items:center;gap:12px;}
+.testi-who img{width:44px;height:44px;border-radius:50%;object-fit:cover;}
+.testi-who b{font-size:.9rem;display:block;}
+.testi-who span{font-size:.78rem;color:#6b7c8c;}
+
+/* ===== Google reviews ===== */
+.grev{display:flex;align-items:center;gap:34px;flex-wrap:wrap;background:var(--white);border:1px solid #e6eef5;border-radius:24px;padding:34px;}
+.grev-score{text-align:center;}
+.grev-score .n{font-family:var(--font-display);font-size:3rem;font-weight:800;color:var(--deep);}
+.grev-score .stars{color:#f5a623;font-size:1.1rem;}
+.grev-score .sub{font-size:.8rem;color:#6b7c8c;}
+
+/* ===== FAQ ===== */
+.faq-item{border-bottom:1px solid #e2ecf3;padding:22px 0;}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:1.02rem;cursor:pointer;}
+.faq-q .plus{transition:.3s;color:var(--deep);font-size:1.3rem;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:.92rem;color:#5a6b7c;line-height:1.6;}
+.faq-item.open .faq-a{max-height:200px;padding-top:14px;}
+
+/* ===== Contact ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.contact-card{background:var(--sky);border-radius:24px;padding:34px;}
+.contact-row{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start;}
+.contact-row .ic{width:42px;height:42px;border-radius:12px;background:var(--deep);color:var(--white);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-row b{display:block;font-size:.95rem;}
+.contact-row span,.contact-row a{font-size:.87rem;color:#5a6b7c;}
+.map-embed{border-radius:24px;overflow:hidden;min-height:340px;}
+.map-embed iframe{width:100%;height:100%;min-height:340px;border:0;}
+
+/* ===== Footer ===== */
+footer{background:var(--ink);color:rgba(255,255,255,0.75);padding:70px 0 24px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:40px;margin-bottom:50px;}
+.foot-logo{color:var(--white);font-family:var(--font-display);font-weight:800;font-size:1.3rem;margin-bottom:14px;display:block;}
+footer h4{color:var(--white);font-size:.85rem;margin-bottom:16px;letter-spacing:.05em;text-transform:uppercase;}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.88rem;}
+.foot-social{display:flex;gap:10px;margin-top:18px;}
+.foot-social a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:.3s;}
+.foot-social a:hover{background:var(--aqua);color:var(--ink);}
+.foot-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8rem;}
+.news-form{display:flex;gap:8px;margin-top:14px;}
+.news-form input{flex:1;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:var(--white);font-size:.85rem;}
+.news-form button{padding:11px 16px;border-radius:10px;background:var(--aqua);color:var(--ink);font-weight:700;font-size:.85rem;}
+
+/* ===== Floating elements ===== */
+.fab-wa{
+  position:fixed;bottom:26px;right:26px;z-index:150;
+  width:60px;height:60px;border-radius:50%;background:#25D366;color:var(--white);
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+  box-shadow:0 10px 26px rgba(37,211,102,0.45);
+}
+.fab-wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:pulseWA 2.2s ease-out infinite;z-index:-1;}
+@keyframes pulseWA{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.9);opacity:0;}}
+.fab-wa .tip{position:absolute;right:70px;background:var(--ink);color:var(--white);padding:8px 14px;border-radius:8px;font-size:.78rem;white-space:nowrap;opacity:0;transform:translateX(6px);transition:.25s;}
+.fab-wa:hover .tip{opacity:1;transform:translateX(0);}
+
+.lang-switch{position:fixed;bottom:26px;left:26px;z-index:150;}
+.lang-btn{
+  width:56px;height:56px;border-radius:50%;background:var(--glass-dark);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.3);color:var(--white);font-size:1.1rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.lang-menu{position:absolute;bottom:66px;left:0;background:var(--white);border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,0.15);padding:8px;display:none;min-width:170px;}
+.lang-menu.open{display:block;}
+.lang-menu button{width:100%;text-align:left;padding:10px 14px;border-radius:10px;font-size:.88rem;display:flex;gap:10px;align-items:center;}
+.lang-menu button:hover{background:var(--sky);}
+
+/* ===== Booking Modal ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(2,10,25,0.6);backdrop-filter:blur(4px);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);
+  border-radius:28px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:38px;
+  border:1px solid rgba(255,255,255,0.5);position:relative;
+}
+.modal-box h3{font-size:1.5rem;margin-bottom:6px;}
+.modal-box .sub{color:#5a6b7c;font-size:.88rem;margin-bottom:26px;}
+.modal-close{position:absolute;top:20px;right:24px;font-size:1.3rem;color:#5a6b7c;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-grid .full{grid-column:1/-1;}
+.form-grid label{font-size:.8rem;font-weight:600;color:#2a3c4d;margin-bottom:6px;display:block;}
+.form-grid input,.form-grid select,.form-grid textarea{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid #dde7ef;font-size:.9rem;font-family:inherit;background:var(--white);
+}
+.form-grid textarea{resize:vertical;min-height:60px;}
+.check-row{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#5a6b7c;margin:18px 0;}
+.modal-submit{width:100%;padding:15px;border-radius:14px;background:#25D366;color:var(--white);font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:8px;}
+.modal-submit:hover{filter:brightness(1.05);}
+
+/* ===== Responsive ===== */
+@media(max-width:960px){
+  nav ul{
+    position:fixed;top:0;right:-300px;height:100vh;width:280px;
+    background:var(--white);z-index:99;flex-direction:column;
+    align-items:flex-start;justify-content:flex-start;gap:0;
+    padding:100px 32px 32px;box-shadow:-10px 0 40px rgba(0,0,0,0.15);
+    transition:right .35s cubic-bezier(.2,.7,.2,1);
+  }
+  nav ul.open{right:0;}
+  nav ul li{width:100%;padding:14px 0;border-bottom:1px solid #eef3f7;}
+  nav a{color:var(--ink)!important;opacity:1!important;font-size:1rem;}
+  .burger{display:flex;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .services-grid,.pkg-grid{grid-template-columns:1fr 1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .masonry{columns:2 180px;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .pkg-card.featured{transform:none;}
+}
+@media(max-width:620px){
+  .services-grid,.pkg-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .masonry{columns:1;}
+  section{padding:80px 0;}
+}
+</style>
+</head>
+<body>
+
+<div class="caustics"></div>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo">
+      <svg width="34" height="34" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Deep Frame Bali">
+        <defs>
+          <linearGradient id="navMarkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2CC5FF"/>
+            <stop offset="100%" stop-color="#EAF8FF"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#navMarkGradient)" stroke-width="9" stroke-linecap="round" fill="none">
+          <path d="M6,38 V14 A8,8 0 0 1 14,6 H38"/>
+          <path d="M82,6 H106 A8,8 0 0 1 114,14 V38"/>
+          <path d="M114,82 V106 A8,8 0 0 1 106,114 H82"/>
+          <path d="M38,114 H14 A8,8 0 0 1 6,106 V82"/>
+        </g>
+        <path d="M16,70 C38,46 52,46 66,64 C80,82 94,82 114,58"
+              stroke="url(#navMarkGradient)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="94" cy="42" r="8" fill="#2CC5FF"/>
+      </svg>
+      <span class="logo-word">Deep Frame <em>Bali</em></span>
+    </a>
+    <nav>
+      <ul id="navList">
+        <li><a href="#home" data-i18n="nav_home">Beranda</a></li>
+        <li><a href="#portfolio" data-i18n="nav_portfolio">Portofolio</a></li>
+        <li><a href="#packages" data-i18n="nav_packages">Paket</a></li>
+        <li><a href="#testimonials" data-i18n="nav_testi">Testimoni</a></li>
+        <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Kontak</a></li>
+      </ul>
+    </nav>
+    <button class="nav-cta" onclick="openModal()" data-i18n="nav_book">Booking Sekarang</button>
+    <button class="burger" id="burgerBtn" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="closeMobileNav()"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="ripple"></div>
+  <div class="container hero-content">
+    <span class="eyebrow">🌊 <span data-i18n="hero_eyebrow">Studio Fotografi Bawah Laut #1 di Bali</span></span>
+    <h1 data-i18n="hero_title">Abadikan Momen Ajaibmu di Bawah Permukaan Laut</h1>
+    <p class="sub" data-i18n="hero_sub">Fotografi & videografi bawah laut kelas premium di Bali — untuk pasangan, honeymoon, keluarga, maternity, engagement, scuba diving, dan freediving.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="openModal()">📸 <span data-i18n="hero_btn1">Booking Sesi Anda</span></button>
+      <a href="#portfolio" class="btn btn-glass">🖼️ <span data-i18n="hero_btn2">Lihat Portofolio</span></a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span data-i18n="scroll_cue">SCROLL</span><div class="line"></div></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1517627043994-b991abb62fc8?w=1200&q=85&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1517627043994-b991abb62fc8?w=700&q=85&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1517627043994-b991abb62fc8?w=1200&q=85&auto=format&fit=crop 1200w" sizes="(max-width:960px) 100vw, 560px" alt="Fotografer bawah laut Bali sedang memotret penyelam" loading="lazy">
+      <div class="about-badge">
+        <div><b>12+</b><span data-i18n="about_badge1">Tahun Pengalaman</span></div>
+        <div><b>1000+</b><span data-i18n="about_badge2">Klien Puas</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="tag" data-i18n="about_tag">Tentang Kami</span>
+      <h2 data-i18n="about_title">Tim Fotografer Bawah Laut Profesional Bali</h2>
+      <p style="color:#4b5f74;font-size:1.02rem;line-height:1.7" data-i18n="about_desc">Kami adalah tim fotografi bawah laut profesional dengan pengalaman bertahun-tahun mengabadikan momen tak terlupakan di bawah laut Bali, dipercaya oleh klien dari seluruh dunia.</p>
+      <ul class="highlight-list">
+        <li><span class="check">✓</span><span data-i18n="about_p1">Fotografer & videografer bersertifikat profesional</span></li>
+        <li><span class="check">✓</span><span data-i18n="about_p2">Pencahayaan bawah laut kelas profesional</span></li>
+        <li><span class="check">✓</span><span data-i18n="about_p3">Editing resolusi tinggi & color grading sinematik</span></li>
+        <li><span class="check">✓</span><span data-i18n="about_p4">Pengiriman hasil cepat, maksimal 5 hari kerja</span></li>
+        <li><span class="check">✓</span><span data-i18n="about_p5">Melayani klien internasional dari 40+ negara</span></li>
+        <li><span class="check">✓</span><span data-i18n="about_p6">Keselamatan adalah prioritas utama kami</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="bg-sky" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="svc_tag">Layanan Kami</span>
+      <h2 data-i18n="svc_title">Sesi Bawah Laut untuk Setiap Momen</h2>
+      <p data-i18n="svc_desc">Dari pemotretan pasangan romantis hingga dokumentasi menyelam profesional, kami punya paket yang tepat untuk momen Anda.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal"><div class="svc-icon">💑</div><h3 data-i18n="svc1_t">Pemotretan Pasangan</h3><p data-i18n="svc1_d">Momen romantis di bawah air biru jernih Bali, diabadikan secara sinematik.</p><a class="svc-link" href="#" onclick="openModal();return false;" data-i18n="svc_link">Pelajari lebih lanjut →</a></div>
+      <div class="svc-card reveal"><div class="svc-icon">🌺</div><h3 data-i18n="svc2_t">Honeymoon Bawah Laut</h3><p data-i18n="svc2_d">Rayakan bulan madu dengan sesi foto mewah di destinasi laut terbaik Bali.</p><a class="svc-link" href="#" onclick="openModal();return false;" data-i18n="svc_link">Pelajari lebih lanjut →</a></div>
+      <div class="svc-card reveal"><div class="svc-icon">👨‍👩‍👧</div><h3 data-i18n="svc3_t">Pemotretan Keluarga</h3><p data-i18n="svc3_d">Kenangan keluarga yang unik dan penuh keceriaan di dalam air.</p><a class="svc-link" href="#" onclick="openModal();return false;" data-i18n="svc_link">Pelajari lebih lanjut →</a></div>
+      <div class="svc-card reveal"><div class="svc-icon">🤰</div><h3 data-i18n="svc4_t">Maternity Shoot</h3><p data-i18n="svc4_d">Rayakan keindahan masa kehamilan dengan sesi foto bawah laut yang elegan.</p><a class="svc-link" href="#" onclick="openModal();return false;" data-i18n="svc_link">Pelajari lebih lanjut →</a></div>
+      <div class="svc-card reveal"><div class="svc-icon">🤿</div><h3 data-i18n="svc5_t">Freediving Photography</h3><p data-i18n="svc5_d">Tangkap keanggunan freediving Anda dengan hasil visual bertaraf majalah.</p><a class="svc-link" href="#" onclick="openModal();return false;" data-i18n="svc_link">Pelajari lebih lanjut →</a></div>
+      <div class="svc-card reveal"><div class="svc-icon">🐠</div><h3 data-i18n="svc6_t">Scuba Diving Photography</h3><p data-i18n="svc6_d">Dokumentasi penyelaman profesional bersama terumbu karang & biota laut Bali.</p><a class="svc-link" href="#" onclick="openModal();return false;" data-i18n="svc_link">Pelajari lebih lanjut →</a></div>
+      <div class="svc-card reveal"><div class="svc-icon">💍</div><h3 data-i18n="svc7_t">Lamaran Bawah Laut</h3><p data-i18n="svc7_d">Momen lamaran paling berkesan, diabadikan di kedalaman laut Bali.</p><a class="svc-link" href="#" onclick="openModal();return false;" data-i18n="svc_link">Pelajari lebih lanjut →</a></div>
+      <div class="svc-card reveal"><div class="svc-icon">👰</div><h3 data-i18n="svc8_t">Pernikahan Bawah Laut</h3><p data-i18n="svc8_d">Konsep pernikahan tak biasa dengan sesi foto ikonik di dalam laut.</p><a class="svc-link" href="#" onclick="openModal();return false;" data-i18n="svc_link">Pelajari lebih lanjut →</a></div>
+      <div class="svc-card reveal"><div class="svc-icon">🚁</div><h3 data-i18n="svc9_t">Paket Drone + Bawah Laut</h3><p data-i18n="svc9_d">Kombinasi perspektif udara dan bawah laut untuk hasil paling lengkap.</p><a class="svc-link" href="#" onclick="openModal();return false;" data-i18n="svc_link">Pelajari lebih lanjut →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US / STATS ============ -->
+<section id="why">
+  <div class="container">
+    <div class="stats reveal">
+      <div><div class="num">1000+</div><div class="lbl" data-i18n="stat1">Klien Puas</div></div>
+      <div><div class="num">12+</div><div class="lbl" data-i18n="stat2">Tahun Pengalaman</div></div>
+      <div><div class="num">50+</div><div class="lbl" data-i18n="stat3">Mitra Hotel Mewah</div></div>
+      <div><div class="num">5★</div><div class="lbl" data-i18n="stat4">Rating Rata-rata</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="bg-sky" id="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="pf_tag">Portofolio</span>
+      <h2 data-i18n="pf_title">Momen yang Telah Kami Abadikan</h2>
+      <p data-i18n="pf_desc">Jelajahi galeri hasil pemotretan bawah laut kami dari berbagai sesi dan lokasi di seluruh Bali.</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" data-i18n="f_all">Semua</button>
+      <button class="filter-btn" data-filter="couple" data-i18n="f_couple">Pasangan</button>
+      <button class="filter-btn" data-filter="wedding" data-i18n="f_wedding">Pernikahan</button>
+      <button class="filter-btn" data-filter="scuba" data-i18n="f_scuba">Scuba</button>
+      <button class="filter-btn" data-filter="freediving" data-i18n="f_free">Freediving</button>
+      <button class="filter-btn" data-filter="family" data-i18n="f_family">Keluarga</button>
+    </div>
+    <div class="masonry" id="masonryGrid">
+      <div class="item" data-cat="couple" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1517627043994-b991abb62fc8?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Pasangan berpose romantis di bawah laut Bali"><div class="cap">Couple Session — Nusa Penida</div></div>
+      <div class="item" data-cat="scuba" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1708649290066-5f617003b93f?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Penyelam scuba menjelajahi terumbu karang Bali"><div class="cap">Scuba Documentation — Menjangan</div></div>
+      <div class="item" data-cat="freediving" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1552736050-4e2f05176d61?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Freediver bergerak anggun di air biru jernih dengan cahaya matahari"><div class="cap">Freediving Art — Amed</div></div>
+      <div class="item" data-cat="wedding" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1754594850056-03dbb57d235c?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Konsep pernikahan bawah laut mewah di Bali"><div class="cap">Underwater Wedding — Menjangan</div></div>
+      <div class="item" data-cat="family" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1682687982134-2ac563b2228b?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Keluarga berenang bersama dalam sesi foto bawah laut"><div class="cap">Family Session — Blue Lagoon</div></div>
+      <div class="item" data-cat="couple" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1517627043994-b991abb62fc8?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Sesi honeymoon bawah laut pasangan pengantin"><div class="cap">Honeymoon Shoot — Padang Bai</div></div>
+      <div class="item" data-cat="scuba" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1516231845232-0cbd957d3594?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Fotografi bawah laut biota laut dan terumbu karang"><div class="cap">Reef Life — Amed</div></div>
+      <div class="item" data-cat="wedding" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1484839013845-518865fbb906?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Lamaran romantis di bawah air jernih Bali"><div class="cap">Proposal Moment — Nusa Lembongan</div></div>
+      <div class="item" data-cat="freediving" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1583364493238-248032147fbd?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Freediver berpose anggun dengan cahaya matahari"><div class="cap">Freediving Portrait — Crystal Bay</div></div>
+      <div class="item" data-cat="scuba" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1708649290066-5f617003b93f?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Terumbu karang warna-warni di perairan Bali"><div class="cap">Coral Garden — Tulamben</div></div>
+      <div class="item" data-cat="couple" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1484839013845-518865fbb906?w=800&q=85&auto=format&fit=crop" loading="lazy" alt="Pasangan menjelajah dunia bawah laut bersama"><div class="cap">Ocean Explorer — Amed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO SHOWCASE ============ -->
+<section id="video">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="vid_tag">Sinematik</span>
+      <h2 data-i18n="vid_title">Rasakan Keindahannya dalam Gerak</h2>
+      <p data-i18n="vid_desc">Setiap video kami diproduksi dengan gaya sinematik mewah, cocok untuk kenangan maupun konten media sosial.</p>
+    </div>
+    <div style="border-radius:26px;overflow:hidden;aspect-ratio:16/7;position:relative;box-shadow:0 30px 60px rgba(0,87,184,0.15)" class="reveal">
+      <img src="https://images.unsplash.com/photo-1682687982134-2ac563b2228b?w=1920&q=85&auto=format&fit=crop" alt="Cuplikan video sinematik bawah laut Bali" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+      <div style="position:absolute;inset:0;background:rgba(0,20,46,.35);display:flex;align-items:center;justify-content:center">
+        <div style="width:82px;height:82px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--deep)">▶</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<section class="bg-sky" id="packages">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="pkg_tag">Paket & Harga</span>
+      <h2 data-i18n="pkg_title">Pilih Paket Sesuai Kebutuhan Anda</h2>
+      <p data-i18n="pkg_desc">Harga transparan, tanpa biaya tersembunyi. Semua paket termasuk briefing keselamatan gratis.</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card reveal">
+        <h3 data-i18n="pkg1_t">Basic</h3>
+        <p style="color:#5a6b7c;font-size:.88rem" data-i18n="pkg1_s">Cocok untuk sesi singkat berdua</p>
+        <div class="pkg-price">$150<span> / <span data-i18n="pkg_session">sesi</span></span></div>
+        <ul class="pkg-feats">
+          <li><span class="check" style="background:var(--turquoise);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem">✓</span><span data-i18n="pkg1_f1">45 menit sesi di dalam air</span></li>
+          <li><span class="check" style="background:var(--turquoise);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem">✓</span><span data-i18n="pkg1_f2">20 foto edit resolusi tinggi</span></li>
+          <li><span class="check" style="background:var(--turquoise);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem">✓</span><span data-i18n="pkg1_f3">Pengiriman 5 hari kerja</span></li>
+        </ul>
+        <button class="btn btn-primary" onclick="openModal()" data-i18n="pkg_book">Booking Paket Ini</button>
+      </div>
+      <div class="pkg-card featured reveal">
+        <span class="pkg-tag" data-i18n="pkg_popular">Terpopuler</span>
+        <h3 data-i18n="pkg2_t">Standard</h3>
+        <p style="opacity:.85;font-size:.88rem" data-i18n="pkg2_s">Pilihan favorit pasangan & honeymoon</p>
+        <div class="pkg-price">$320<span> / <span data-i18n="pkg_session">sesi</span></span></div>
+        <ul class="pkg-feats">
+          <li>✓ <span data-i18n="pkg2_f1">90 menit sesi di dalam air</span></li>
+          <li>✓ <span data-i18n="pkg2_f2">50 foto edit + 1 video highlight</span></li>
+          <li>✓ <span data-i18n="pkg2_f3">Drone shot tambahan</span></li>
+          <li>✓ <span data-i18n="pkg2_f4">Pengiriman 3 hari kerja</span></li>
+        </ul>
+        <button class="btn btn-primary" onclick="openModal()" data-i18n="pkg_book">Booking Paket Ini</button>
+      </div>
+      <div class="pkg-card reveal">
+        <h3 data-i18n="pkg3_t">Premium</h3>
+        <p style="color:#5a6b7c;font-size:.88rem" data-i18n="pkg3_s">Pengalaman mewah tanpa kompromi</p>
+        <div class="pkg-price">$580<span> / <span data-i18n="pkg_session">sesi</span></span></div>
+        <ul class="pkg-feats">
+          <li><span class="check" style="background:var(--turquoise);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem">✓</span><span data-i18n="pkg3_f1">Sesi seharian penuh + 2 lokasi</span></li>
+          <li><span class="check" style="background:var(--turquoise);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem">✓</span><span data-i18n="pkg3_f2">100+ foto edit + video sinematik penuh</span></li>
+          <li><span class="check" style="background:var(--turquoise);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem">✓</span><span data-i18n="pkg3_f3">Seluruh file RAW disertakan</span></li>
+          <li><span class="check" style="background:var(--turquoise);color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem">✓</span><span data-i18n="pkg3_f4">Pengiriman prioritas 24 jam</span></li>
+        </ul>
+        <button class="btn btn-primary" onclick="openModal()" data-i18n="pkg_book">Booking Paket Ini</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="tm_tag">Testimoni</span>
+      <h2 data-i18n="tm_title">Apa Kata Klien Kami</h2>
+    </div>
+    <div class="testi-track">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p data-i18n="tm1">Pengalaman paling berkesan di Bali. Tim sangat profesional dan hasil fotonya melebihi ekspektasi kami.</p><div class="testi-who"><img src="https://images.unsplash.com/photo-1768244016593-8ca75b15bc92?w=120&q=85&auto=format&fit=crop" alt="Klien" loading="lazy"><div><b>Sarah & James</b><span>🇦🇺 Australia</span></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p data-i18n="tm2">Foto honeymoon terbaik yang pernah kami punya. Sangat merekomendasikan untuk pasangan yang mencari sesuatu yang berbeda.</p><div class="testi-who"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=85&auto=format&fit=crop" alt="Klien" loading="lazy"><div><b>Mei & Wei</b><span>🇨🇳 China</span></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p data-i18n="tm3">Kami tidak bisa menyelam sebelumnya, tapi tim membimbing dengan sabar dan hasilnya luar biasa indah.</p><div class="testi-who"><img src="https://images.unsplash.com/photo-1529977421774-808dda19c3f9?w=120&q=85&auto=format&fit=crop" alt="Klien" loading="lazy"><div><b>Emma Family</b><span>🇬🇧 UK</span></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p data-i18n="tm4">Lamaran bawah laut yang kami impikan menjadi nyata. Terima kasih Deep Frame Bali!</p><div class="testi-who"><img src="https://images.unsplash.com/photo-1573496527892-904f897eb744?w=120&q=85&auto=format&fit=crop" alt="Klien" loading="lazy"><div><b>Daniel & Nina</b><span>🇩🇪 Germany</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOOGLE REVIEWS ============ -->
+<section class="bg-sky">
+  <div class="container">
+    <div class="grev reveal">
+      <div class="grev-score">
+        <div class="n">5.0</div>
+        <div class="stars">★★★★★</div>
+        <div class="sub" data-i18n="grev_sub">berdasarkan 214 ulasan Google</div>
+      </div>
+      <div style="flex:1;min-width:240px">
+        <p style="color:#4b5f74;font-size:.95rem;line-height:1.6" data-i18n="grev_desc">Klien kami secara konsisten memberi rating tertinggi untuk kualitas hasil foto, profesionalisme tim, dan pengalaman keseluruhan yang aman dan menyenangkan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="container" style="max-width:820px">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="faq_tag">FAQ</span>
+      <h2 data-i18n="faq_title">Pertanyaan yang Sering Diajukan</h2>
+    </div>
+    <div id="faqList">
+      <div class="faq-item open"><div class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq1_q">Berapa lama sesi pemotretan berlangsung?</span><span class="plus">+</span></div><div class="faq-a" data-i18n="faq1_a">Sesi standar berlangsung 60-90 menit di dalam air, ditambah briefing keselamatan sekitar 15 menit sebelum mulai.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq2_q">Di mana lokasi pemotretan dilakukan?</span><span class="plus">+</span></div><div class="faq-a" data-i18n="faq2_a">Kami memotret di berbagai spot terbaik seperti Nusa Penida, Tulamben, Amed, Blue Lagoon, dan Padang Bai, disesuaikan dengan kondisi cuaca dan preferensi Anda.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq3_q">Apakah pemula bisa ikut tanpa bisa menyelam?</span><span class="plus">+</span></div><div class="faq-a" data-i18n="faq3_a">Bisa. Paket kami tersedia untuk freediving ringan tanpa sertifikasi, dengan pendamping profesional yang membimbing Anda di dalam air.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq4_q">Apakah saya perlu kemampuan berenang?</span><span class="plus">+</span></div><div class="faq-a" data-i18n="faq4_a">Kemampuan berenang dasar disarankan, namun tim kami akan selalu mendampingi dan menyediakan alat bantu apung bila diperlukan.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq5_q">Bagaimana cara menerima hasil foto?</span><span class="plus">+</span></div><div class="faq-a" data-i18n="faq5_a">Hasil foto dan video dikirim melalui link download digital dalam waktu 3-5 hari kerja tergantung paket yang dipilih.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span data-i18n="faq6_q">Bagaimana jika cuaca buruk saat jadwal sesi?</span><span class="plus">+</span></div><div class="faq-a" data-i18n="faq6_a">Kami menawarkan penjadwalan ulang gratis apabila kondisi cuaca atau laut tidak memungkinkan untuk pemotretan yang aman.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="bg-sky" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag" data-i18n="ct_tag">Kontak</span>
+      <h2 data-i18n="ct_title">Mari Rencanakan Sesi Anda</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-row"><div class="ic">📍</div><div><b data-i18n="ct_addr_t">Studio & Meeting Point</b><span data-i18n="ct_addr_v">Jl. Pantai Amed, Karangasem, Bali, Indonesia</span></div></div>
+        <div class="contact-row"><div class="ic">💬</div><div><b data-i18n="ct_wa_t">WhatsApp</b><a href="https://wa.me/6287862770959" target="_blank">+62 878-6277-0959</a></div></div>
+        <div class="contact-row"><div class="ic">✉️</div><div><b data-i18n="ct_em_t">Email</b><a href="mailto:hello@deepframebali.com">hello@deepframebali.com</a></div></div>
+        <div class="contact-row"><div class="ic">📷</div><div><b data-i18n="ct_ig_t">Instagram</b><a href="https://instagram.com/deepframebali" target="_blank">@deepframebali</a></div></div>
+        <div class="contact-row"><div class="ic">🕒</div><div><b data-i18n="ct_hr_t">Jam Operasional</b><span data-i18n="ct_hr_v">Setiap hari, 07:00 – 18:00 WITA</span></div></div>
+        <button class="btn btn-primary" style="margin-top:12px" onclick="openModal()" data-i18n="ct_btn">Booking Sekarang</button>
+      </div>
+      <div class="map-embed reveal">
+        <iframe src="https://www.google.com/maps?q=Amed%20Bali%20Indonesia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-logo">Deep Frame Bali</span>
+        <p style="font-size:.88rem;line-height:1.6;max-width:280px" data-i18n="foot_desc">Studio fotografi & videografi bawah laut premium di Bali, mengabadikan momen tak terlupakan sejak 2013.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="TikTok">🎵</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+          <a href="https://wa.me/6287862770959" target="_blank" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div><h4 data-i18n="foot_h1">Tautan</h4><ul><li><a href="#about" data-i18n="nav_home">Tentang</a></li><li><a href="#portfolio" data-i18n="nav_portfolio">Portofolio</a></li><li><a href="#packages" data-i18n="nav_packages">Paket</a></li><li><a href="#faq" data-i18n="nav_faq">FAQ</a></li></ul></div>
+      <div><h4 data-i18n="foot_h2">Layanan</h4><ul><li data-i18n="svc1_t">Pemotretan Pasangan</li><li data-i18n="svc5_t">Freediving Photography</li><li data-i18n="svc6_t">Scuba Diving Photography</li><li data-i18n="svc8_t">Pernikahan Bawah Laut</li></ul></div>
+      <div>
+        <h4 data-i18n="foot_h3">Newsletter</h4>
+        <p style="font-size:.85rem" data-i18n="foot_news_desc">Dapatkan tips & promo musiman langsung ke inbox Anda.</p>
+        <div class="news-form"><input type="email" placeholder="Email Anda" data-i18n-ph="foot_email_ph"><button data-i18n="foot_sub">Kirim</button></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="foot_copy">© 2026 Deep Frame Bali. All rights reserved.</span>
+      <span><a href="#" data-i18n="foot_priv">Kebijakan Privasi</a> · <a href="#" data-i18n="foot_terms">Syarat & Ketentuan</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<a class="fab-wa" href="https://wa.me/6287862770959" target="_blank"><span class="tip" data-i18n="fab_tip">Chat dengan Kami</span>💬</a>
+
+<!-- ============ FLOATING LANGUAGE SWITCHER ============ -->
+<div class="lang-switch">
+  <button class="lang-btn" onclick="toggleLangMenu()">🇮🇩</button>
+  <div class="lang-menu" id="langMenu">
+    <button onclick="setLang('id')">🇮🇩 Bahasa Indonesia</button>
+    <button onclick="setLang('en')">🇺🇸 English</button>
+    <button onclick="setLang('zh')">🇨🇳 中文</button>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox">
+  <span class="close" onclick="closeLightbox()">✕</span>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- ============ BOOKING MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <span class="modal-close" onclick="closeModal()">✕</span>
+    <h3 data-i18n="modal_title">Booking Sesi Foto Anda</h3>
+    <p class="sub" data-i18n="modal_sub">Isi detail di bawah ini, kami akan konfirmasi via WhatsApp.</p>
+    <form id="bookingForm">
+      <div class="form-grid">
+        <div><label data-i18n="f_name">Nama Lengkap</label><input required id="f_name" type="text"></div>
+        <div><label data-i18n="f_nat">Kewarganegaraan</label><input required id="f_nat" type="text"></div>
+        <div><label data-i18n="f_email">Email</label><input required id="f_email" type="email"></div>
+        <div><label data-i18n="f_wa">Nomor WhatsApp</label><input required id="f_wa" type="tel"></div>
+        <div><label data-i18n="f_date">Tanggal Pilihan</label><input required id="f_date" type="date"></div>
+        <div><label data-i18n="f_time">Waktu Pilihan</label><input required id="f_time" type="time"></div>
+        <div>
+          <label data-i18n="f_pkg">Paket</label>
+          <select id="f_pkg">
+            <option data-i18n="pkg1_t">Basic</option>
+            <option data-i18n="pkg2_t">Standard</option>
+            <option data-i18n="pkg3_t">Premium</option>
+          </select>
+        </div>
+        <div><label data-i18n="f_guest">Jumlah Tamu</label><input id="f_guest" type="number" min="1" value="1"></div>
+        <div class="full"><label data-i18n="f_hotel">Nama Hotel</label><input id="f_hotel" type="text"></div>
+        <div class="full"><label data-i18n="f_req">Permintaan Khusus</label><textarea id="f_req"></textarea></div>
+        <div class="full"><label data-i18n="f_promo">Kode Promo (opsional)</label><input id="f_promo" type="text"></div>
+      </div>
+      <div class="check-row"><input required type="checkbox" id="f_agree"><label for="f_agree" data-i18n="f_agree_lbl">Saya menyetujui Syarat & Ketentuan serta Kebijakan Privasi.</label></div>
+      <button type="submit" class="modal-submit">💬 <span data-i18n="f_submit">Booking via WhatsApp</span></button>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ===== i18n dictionary ===== */
+const i18n = {
+  id: {
+    meta_title:"Deep Frame Bali | Fotografi & Videografi Bawah Laut Premium di Bali",
+    meta_desc:"Fotografi bawah laut premium di Bali untuk pasangan, honeymoon, keluarga, dan penyelam. Hasil sinematik, tim profesional, booking via WhatsApp.",
+    nav_home:"Beranda",nav_portfolio:"Portofolio",nav_packages:"Paket",nav_testi:"Testimoni",nav_faq:"FAQ",nav_contact:"Kontak",nav_book:"Booking Sekarang",
+    hero_eyebrow:"Studio Fotografi Bawah Laut #1 di Bali",
+    hero_title:"Abadikan Momen Ajaibmu di Bawah Permukaan Laut",
+    hero_sub:"Fotografi & videografi bawah laut kelas premium di Bali — untuk pasangan, honeymoon, keluarga, maternity, engagement, scuba diving, dan freediving.",
+    hero_btn1:"Booking Sesi Anda",hero_btn2:"Lihat Portofolio",scroll_cue:"SCROLL",
+    about_tag:"Tentang Kami",about_title:"Tim Fotografer Bawah Laut Profesional Bali",
+    about_desc:"Kami adalah tim fotografi bawah laut profesional dengan pengalaman bertahun-tahun mengabadikan momen tak terlupakan di bawah laut Bali, dipercaya oleh klien dari seluruh dunia.",
+    about_badge1:"Tahun Pengalaman",about_badge2:"Klien Puas",
+    about_p1:"Fotografer & videografer bersertifikat profesional",about_p2:"Pencahayaan bawah laut kelas profesional",about_p3:"Editing resolusi tinggi & color grading sinematik",about_p4:"Pengiriman hasil cepat, maksimal 5 hari kerja",about_p5:"Melayani klien internasional dari 40+ negara",about_p6:"Keselamatan adalah prioritas utama kami",
+    svc_tag:"Layanan Kami",svc_title:"Sesi Bawah Laut untuk Setiap Momen",svc_desc:"Dari pemotretan pasangan romantis hingga dokumentasi menyelam profesional, kami punya paket yang tepat untuk momen Anda.",svc_link:"Pelajari lebih lanjut →",
+    svc1_t:"Pemotretan Pasangan",svc1_d:"Momen romantis di bawah air biru jernih Bali, diabadikan secara sinematik.",
+    svc2_t:"Honeymoon Bawah Laut",svc2_d:"Rayakan bulan madu dengan sesi foto mewah di destinasi laut terbaik Bali.",
+    svc3_t:"Pemotretan Keluarga",svc3_d:"Kenangan keluarga yang unik dan penuh keceriaan di dalam air.",
+    svc4_t:"Maternity Shoot",svc4_d:"Rayakan keindahan masa kehamilan dengan sesi foto bawah laut yang elegan.",
+    svc5_t:"Freediving Photography",svc5_d:"Tangkap keanggunan freediving Anda dengan hasil visual bertaraf majalah.",
+    svc6_t:"Scuba Diving Photography",svc6_d:"Dokumentasi penyelaman profesional bersama terumbu karang & biota laut Bali.",
+    svc7_t:"Lamaran Bawah Laut",svc7_d:"Momen lamaran paling berkesan, diabadikan di kedalaman laut Bali.",
+    svc8_t:"Pernikahan Bawah Laut",svc8_d:"Konsep pernikahan tak biasa dengan sesi foto ikonik di dalam laut.",
+    svc9_t:"Paket Drone + Bawah Laut",svc9_d:"Kombinasi perspektif udara dan bawah laut untuk hasil paling lengkap.",
+    stat1:"Klien Puas",stat2:"Tahun Pengalaman",stat3:"Mitra Hotel Mewah",stat4:"Rating Rata-rata",
+    pf_tag:"Portofolio",pf_title:"Momen yang Telah Kami Abadikan",pf_desc:"Jelajahi galeri hasil pemotretan bawah laut kami dari berbagai sesi dan lokasi di seluruh Bali.",
+    f_all:"Semua",f_couple:"Pasangan",f_wedding:"Pernikahan",f_scuba:"Scuba",f_free:"Freediving",f_family:"Keluarga",
+    vid_tag:"Sinematik",vid_title:"Rasakan Keindahannya dalam Gerak",vid_desc:"Setiap video kami diproduksi dengan gaya sinematik mewah, cocok untuk kenangan maupun konten media sosial.",
+    pkg_tag:"Paket & Harga",pkg_title:"Pilih Paket Sesuai Kebutuhan Anda",pkg_desc:"Harga transparan, tanpa biaya tersembunyi. Semua paket termasuk briefing keselamatan gratis.",
+    pkg_session:"sesi",pkg_book:"Booking Paket Ini",pkg_popular:"Terpopuler",
+    pkg1_t:"Basic",pkg1_s:"Cocok untuk sesi singkat berdua",pkg1_f1:"45 menit sesi di dalam air",pkg1_f2:"20 foto edit resolusi tinggi",pkg1_f3:"Pengiriman 5 hari kerja",
+    pkg2_t:"Standard",pkg2_s:"Pilihan favorit pasangan & honeymoon",pkg2_f1:"90 menit sesi di dalam air",pkg2_f2:"50 foto edit + 1 video highlight",pkg2_f3:"Drone shot tambahan",pkg2_f4:"Pengiriman 3 hari kerja",
+    pkg3_t:"Premium",pkg3_s:"Pengalaman mewah tanpa kompromi",pkg3_f1:"Sesi seharian penuh + 2 lokasi",pkg3_f2:"100+ foto edit + video sinematik penuh",pkg3_f3:"Seluruh file RAW disertakan",pkg3_f4:"Pengiriman prioritas 24 jam",
+    tm_tag:"Testimoni",tm_title:"Apa Kata Klien Kami",
+    tm1:"Pengalaman paling berkesan di Bali. Tim sangat profesional dan hasil fotonya melebihi ekspektasi kami.",
+    tm2:"Foto honeymoon terbaik yang pernah kami punya. Sangat merekomendasikan untuk pasangan yang mencari sesuatu yang berbeda.",
+    tm3:"Kami tidak bisa menyelam sebelumnya, tapi tim membimbing dengan sabar dan hasilnya luar biasa indah.",
+    tm4:"Lamaran bawah laut yang kami impikan menjadi nyata. Terima kasih Deep Frame Bali!",
+    grev_sub:"berdasarkan 214 ulasan Google",grev_desc:"Klien kami secara konsisten memberi rating tertinggi untuk kualitas hasil foto, profesionalisme tim, dan pengalaman keseluruhan yang aman dan menyenangkan.",
+    faq_tag:"FAQ",faq_title:"Pertanyaan yang Sering Diajukan",
+    faq1_q:"Berapa lama sesi pemotretan berlangsung?",faq1_a:"Sesi standar berlangsung 60-90 menit di dalam air, ditambah briefing keselamatan sekitar 15 menit sebelum mulai.",
+    faq2_q:"Di mana lokasi pemotretan dilakukan?",faq2_a:"Kami memotret di berbagai spot terbaik seperti Nusa Penida, Tulamben, Amed, Blue Lagoon, dan Padang Bai, disesuaikan dengan kondisi cuaca dan preferensi Anda.",
+    faq3_q:"Apakah pemula bisa ikut tanpa bisa menyelam?",faq3_a:"Bisa. Paket kami tersedia untuk freediving ringan tanpa sertifikasi, dengan pendamping profesional yang membimbing Anda di dalam air.",
+    faq4_q:"Apakah saya perlu kemampuan berenang?",faq4_a:"Kemampuan berenang dasar disarankan, namun tim kami akan selalu mendampingi dan menyediakan alat bantu apung bila diperlukan.",
+    faq5_q:"Bagaimana cara menerima hasil foto?",faq5_a:"Hasil foto dan video dikirim melalui link download digital dalam waktu 3-5 hari kerja tergantung paket yang dipilih.",
+    faq6_q:"Bagaimana jika cuaca buruk saat jadwal sesi?",faq6_a:"Kami menawarkan penjadwalan ulang gratis apabila kondisi cuaca atau laut tidak memungkinkan untuk pemotretan yang aman.",
+    ct_tag:"Kontak",ct_title:"Mari Rencanakan Sesi Anda",
+    ct_addr_t:"Studio & Meeting Point",ct_addr_v:"Jl. Pantai Amed, Karangasem, Bali, Indonesia",
+    ct_wa_t:"WhatsApp",ct_em_t:"Email",ct_ig_t:"Instagram",ct_hr_t:"Jam Operasional",ct_hr_v:"Setiap hari, 07:00 – 18:00 WITA",ct_btn:"Booking Sekarang",
+    foot_desc:"Studio fotografi & videografi bawah laut premium di Bali, mengabadikan momen tak terlupakan sejak 2013.",
+    foot_h1:"Tautan",foot_h2:"Layanan",foot_h3:"Newsletter",foot_news_desc:"Dapatkan tips & promo musiman langsung ke inbox Anda.",foot_email_ph:"Email Anda",foot_sub:"Kirim",
+    foot_copy:"© 2026 Deep Frame Bali. All rights reserved.",foot_priv:"Kebijakan Privasi",foot_terms:"Syarat & Ketentuan",
+    fab_tip:"Chat dengan Kami",
+    modal_title:"Booking Sesi Foto Anda",modal_sub:"Isi detail di bawah ini, kami akan konfirmasi via WhatsApp.",
+    f_name:"Nama Lengkap",f_nat:"Kewarganegaraan",f_email:"Email",f_wa:"Nomor WhatsApp",f_date:"Tanggal Pilihan",f_time:"Waktu Pilihan",f_pkg:"Paket",f_guest:"Jumlah Tamu",f_hotel:"Nama Hotel",f_req:"Permintaan Khusus",f_promo:"Kode Promo (opsional)",
+    f_agree_lbl:"Saya menyetujui Syarat & Ketentuan serta Kebijakan Privasi.",f_submit:"Booking via WhatsApp"
+  },
+  en: {
+    meta_title:"Deep Frame Bali | Premium Underwater Photography & Videography in Bali",
+    meta_desc:"Premium underwater photography in Bali for couples, honeymoon, family, and divers. Cinematic results, professional team, book via WhatsApp.",
+    nav_home:"Home",nav_portfolio:"Portfolio",nav_packages:"Packages",nav_testi:"Testimonials",nav_faq:"FAQ",nav_contact:"Contact",nav_book:"Book Now",
+    hero_eyebrow:"Bali's #1 Underwater Photography Studio",
+    hero_title:"Capture Your Magical Moments Beneath The Ocean",
+    hero_sub:"Professional underwater photography & videography in Bali — for couples, honeymoon, family, maternity, engagement, scuba diving and freediving.",
+    hero_btn1:"Book Your Session",hero_btn2:"View Portfolio",scroll_cue:"SCROLL",
+    about_tag:"About Us",about_title:"Bali's Professional Underwater Photography Team",
+    about_desc:"We are a professional underwater photography team with years of experience capturing unforgettable moments beneath the sea, trusted by clients from around the world.",
+    about_badge1:"Years Experience",about_badge2:"Happy Clients",
+    about_p1:"Certified professional photographers & videographers",about_p2:"Professional-grade underwater lighting",about_p3:"High-resolution editing & cinematic color grading",about_p4:"Fast delivery, up to 5 business days",about_p5:"Serving international clients from 40+ countries",about_p6:"Safety is always our top priority",
+    svc_tag:"Our Services",svc_title:"Underwater Sessions for Every Moment",svc_desc:"From romantic couple shoots to professional diving documentation, we have the right package for your moment.",svc_link:"Learn more →",
+    svc1_t:"Couple Underwater Shoot",svc1_d:"Romantic moments in Bali's crystal-clear blue water, captured cinematically.",
+    svc2_t:"Honeymoon Photoshoot",svc2_d:"Celebrate your honeymoon with a luxurious photo session at Bali's best marine spots.",
+    svc3_t:"Family Photoshoot",svc3_d:"Unique, joyful family memories captured underwater.",
+    svc4_t:"Maternity Shoot",svc4_d:"Celebrate the beauty of pregnancy with an elegant underwater photo session.",
+    svc5_t:"Freediving Photography",svc5_d:"Capture the grace of your freediving with magazine-quality visuals.",
+    svc6_t:"Scuba Diving Photography",svc6_d:"Professional dive documentation among Bali's coral reefs and marine life.",
+    svc7_t:"Underwater Proposal",svc7_d:"The most memorable proposal moment, captured in the depths of Bali's sea.",
+    svc8_t:"Underwater Wedding",svc8_d:"An unforgettable wedding concept with an iconic underwater photo session.",
+    svc9_t:"Drone + Underwater Package",svc9_d:"A combination of aerial and underwater perspectives for the most complete result.",
+    stat1:"Happy Clients",stat2:"Years Experience",stat3:"Luxury Hotels Partner",stat4:"Average Rating",
+    pf_tag:"Portfolio",pf_title:"Moments We've Captured",pf_desc:"Explore our gallery of underwater photoshoots from various sessions and locations across Bali.",
+    f_all:"All",f_couple:"Couples",f_wedding:"Wedding",f_scuba:"Scuba",f_free:"Freediving",f_family:"Family",
+    vid_tag:"Cinematic",vid_title:"Experience the Beauty in Motion",vid_desc:"Every video we produce is crafted in a luxurious cinematic style, perfect for keepsakes and social content alike.",
+    pkg_tag:"Packages & Pricing",pkg_title:"Choose the Package That Fits You",pkg_desc:"Transparent pricing, no hidden fees. All packages include a free safety briefing.",
+    pkg_session:"session",pkg_book:"Book This Package",pkg_popular:"Most Popular",
+    pkg1_t:"Basic",pkg1_s:"Great for a short session for two",pkg1_f1:"45-minute underwater session",pkg1_f2:"20 high-resolution edited photos",pkg1_f3:"5 business days delivery",
+    pkg2_t:"Standard",pkg2_s:"Favorite choice for couples & honeymoon",pkg2_f1:"90-minute underwater session",pkg2_f2:"50 edited photos + 1 highlight video",pkg2_f3:"Additional drone shot",pkg2_f4:"3 business days delivery",
+    pkg3_t:"Premium",pkg3_s:"A luxurious, no-compromise experience",pkg3_f1:"Full-day session across 2 locations",pkg3_f2:"100+ edited photos + full cinematic video",pkg3_f3:"All RAW files included",pkg3_f4:"24-hour priority delivery",
+    tm_tag:"Testimonials",tm_title:"What Our Clients Say",
+    tm1:"The most memorable experience in Bali. The team was extremely professional and the photos exceeded our expectations.",
+    tm2:"The best honeymoon photos we've ever had. Highly recommended for couples looking for something different.",
+    tm3:"We couldn't dive before, but the team guided us patiently and the results were stunningly beautiful.",
+    tm4:"Our dream underwater proposal came true. Thank you Deep Frame Bali!",
+    grev_sub:"based on 214 Google reviews",grev_desc:"Our clients consistently give top ratings for photo quality, team professionalism, and an overall safe, enjoyable experience.",
+    faq_tag:"FAQ",faq_title:"Frequently Asked Questions",
+    faq1_q:"How long does the photoshoot session last?",faq1_a:"A standard session lasts 60-90 minutes underwater, plus about a 15-minute safety briefing beforehand.",
+    faq2_q:"Where do the photoshoots take place?",faq2_a:"We shoot at various top spots such as Nusa Penida, Tulamben, Amed, Blue Lagoon, and Padang Bai, depending on weather conditions and your preference.",
+    faq3_q:"Can beginners join without diving experience?",faq3_a:"Yes. Our packages include light freediving without certification, with a professional guide accompanying you underwater.",
+    faq4_q:"Do I need to know how to swim?",faq4_a:"Basic swimming ability is recommended, but our team will always accompany you and provide flotation aids if needed.",
+    faq5_q:"How will I receive my photos?",faq5_a:"Photos and videos are delivered via a digital download link within 3-5 business days depending on the package chosen.",
+    faq6_q:"What if the weather is bad on the scheduled day?",faq6_a:"We offer free rescheduling if weather or sea conditions do not allow for a safe photoshoot.",
+    ct_tag:"Contact",ct_title:"Let's Plan Your Session",
+    ct_addr_t:"Studio & Meeting Point",ct_addr_v:"Jl. Pantai Amed, Karangasem, Bali, Indonesia",
+    ct_wa_t:"WhatsApp",ct_em_t:"Email",ct_ig_t:"Instagram",ct_hr_t:"Operating Hours",ct_hr_v:"Every day, 07:00 – 18:00 WITA",ct_btn:"Book Now",
+    foot_desc:"A premium underwater photography & videography studio in Bali, capturing unforgettable moments since 2013.",
+    foot_h1:"Quick Links",foot_h2:"Services",foot_h3:"Newsletter",foot_news_desc:"Get seasonal tips & promos straight to your inbox.",foot_email_ph:"Your email",foot_sub:"Subscribe",
+    foot_copy:"© 2026 Deep Frame Bali. All rights reserved.",foot_priv:"Privacy Policy",foot_terms:"Terms & Conditions",
+    fab_tip:"Chat With Us",
+    modal_title:"Book Your Photo Session",modal_sub:"Fill in the details below, we'll confirm via WhatsApp.",
+    f_name:"Full Name",f_nat:"Nationality",f_email:"Email",f_wa:"WhatsApp Number",f_date:"Preferred Date",f_time:"Preferred Time",f_pkg:"Package",f_guest:"Number of Guests",f_hotel:"Hotel Name",f_req:"Special Request",f_promo:"Promo Code (optional)",
+    f_agree_lbl:"I agree with the Terms & Conditions and Privacy Policy.",f_submit:"Book via WhatsApp"
+  },
+  zh: {
+    meta_title:"Deep Frame Bali | 巴厘岛高端水下摄影与摄像",
+    meta_desc:"巴厘岛高端水下摄影，专为情侣、蜜月、家庭和潜水者打造。电影级效果，专业团队，通过WhatsApp预订。",
+    nav_home:"首页",nav_portfolio:"作品集",nav_packages:"套餐",nav_testi:"客户评价",nav_faq:"常见问题",nav_contact:"联系我们",nav_book:"立即预订",
+    hero_eyebrow:"巴厘岛第一水下摄影工作室",
+    hero_title:"在海面之下捕捉你的魔幻时刻",
+    hero_sub:"巴厘岛专业水下摄影与摄像服务——适合情侣、蜜月、家庭、孕妇写真、求婚、水肺潜水与自由潜水。",
+    hero_btn1:"预订您的场次",hero_btn2:"查看作品集",scroll_cue:"下滑",
+    about_tag:"关于我们",about_title:"巴厘岛专业水下摄影团队",
+    about_desc:"我们是一支拥有多年经验的专业水下摄影团队，致力于在巴厘岛海底捕捉难忘瞬间，深受全球客户信赖。",
+    about_badge1:"年经验",about_badge2:"满意客户",
+    about_p1:"专业认证摄影师与摄像师",about_p2:"专业级水下灯光",about_p3:"高分辨率修图与电影级调色",about_p4:"快速交付，最多5个工作日",about_p5:"服务来自40多个国家的国际客户",about_p6:"安全永远是我们的首要任务",
+    svc_tag:"我们的服务",svc_title:"为每个时刻打造的水下场次",svc_desc:"从浪漫情侣写真到专业潜水纪录，我们为您的时刻准备合适的套餐。",svc_link:"了解更多 →",
+    svc1_t:"情侣水下写真",svc1_d:"在巴厘岛清澈的蓝色海水中记录浪漫瞬间。",
+    svc2_t:"蜜月水下写真",svc2_d:"在巴厘岛最美的海域用奢华写真庆祝您的蜜月。",
+    svc3_t:"家庭水下写真",svc3_d:"在水下记录独特而欢乐的家庭回忆。",
+    svc4_t:"孕妇写真",svc4_d:"以优雅的水下写真庆祝孕期之美。",
+    svc5_t:"自由潜水摄影",svc5_d:"以杂志级视觉效果捕捉您自由潜水的优雅姿态。",
+    svc6_t:"水肺潜水摄影",svc6_d:"在巴厘岛珊瑚礁与海洋生物间进行专业潜水纪录。",
+    svc7_t:"水下求婚",svc7_d:"在巴厘岛海底深处记录最难忘的求婚时刻。",
+    svc8_t:"水下婚礼",svc8_d:"以标志性的水下写真打造与众不同的婚礼理念。",
+    svc9_t:"无人机+水下套餐",svc9_d:"结合空中与水下视角，呈现最完整的效果。",
+    stat1:"满意客户",stat2:"年经验",stat3:"豪华酒店合作伙伴",stat4:"平均评分",
+    pf_tag:"作品集",pf_title:"我们记录的精彩瞬间",pf_desc:"浏览我们在巴厘岛各地不同场次和地点拍摄的水下写真作品。",
+    f_all:"全部",f_couple:"情侣",f_wedding:"婚礼",f_scuba:"水肺潜水",f_free:"自由潜水",f_family:"家庭",
+    vid_tag:"电影质感",vid_title:"感受动态之美",vid_desc:"我们制作的每一段视频都以奢华的电影风格呈现，无论是留念还是社交媒体内容都非常合适。",
+    pkg_tag:"套餐与价格",pkg_title:"选择适合您的套餐",pkg_desc:"价格透明，无隐藏费用。所有套餐均包含免费安全须知讲解。",
+    pkg_session:"场次",pkg_book:"预订此套餐",pkg_popular:"最受欢迎",
+    pkg1_t:"基础版",pkg1_s:"适合两人短时间场次",pkg1_f1:"45分钟水下场次",pkg1_f2:"20张高分辨率精修照片",pkg1_f3:"5个工作日交付",
+    pkg2_t:"标准版",pkg2_s:"情侣与蜜月的热门之选",pkg2_f1:"90分钟水下场次",pkg2_f2:"50张精修照片+1段精彩视频",pkg2_f3:"额外无人机拍摄",pkg2_f4:"3个工作日交付",
+    pkg3_t:"尊享版",pkg3_s:"毫不妥协的奢华体验",pkg3_f1:"全天场次，含2个地点",pkg3_f2:"100+张精修照片+完整电影级视频",pkg3_f3:"包含全部RAW原始文件",pkg3_f4:"24小时优先交付",
+    tm_tag:"客户评价",tm_title:"客户怎么说",
+    tm1:"在巴厘岛最难忘的体验。团队非常专业，照片效果超出我们的预期。",
+    tm2:"我们拥有过的最好的蜜月照片。强烈推荐给寻找不一样体验的情侣。",
+    tm3:"我们之前不会潜水，但团队耐心引导，效果美得令人惊艳。",
+    tm4:"我们梦想中的水下求婚成真了。谢谢Deep Frame Bali！",
+    grev_sub:"基于214条谷歌评论",grev_desc:"我们的客户一致给予照片质量、团队专业度以及整体安全愉快体验的最高评价。",
+    faq_tag:"常见问题",faq_title:"常见问题解答",
+    faq1_q:"拍摄场次持续多长时间？",faq1_a:"标准场次在水下持续60-90分钟，开始前还有约15分钟的安全须知讲解。",
+    faq2_q:"拍摄地点在哪里？",faq2_a:"我们在Nusa Penida、Tulamben、Amed、Blue Lagoon和Padang Bai等多个最佳地点拍摄，具体根据天气状况和您的偏好而定。",
+    faq3_q:"不会潜水的初学者可以参加吗？",faq3_a:"可以。我们的套餐包含无需认证的轻度自由潜水，并配有专业人员在水下全程陪同指导。",
+    faq4_q:"我需要会游泳吗？",faq4_a:"建议具备基本游泳能力，我们的团队会全程陪同，并在需要时提供浮力辅助设备。",
+    faq5_q:"如何接收照片？",faq5_a:"照片和视频将通过数字下载链接发送，根据所选套餐在3-5个工作日内交付。",
+    faq6_q:"如果预定当天天气不好怎么办？",faq6_a:"如果天气或海况不适合安全拍摄，我们提供免费改期服务。",
+    ct_tag:"联系我们",ct_title:"一起规划您的场次",
+    ct_addr_t:"工作室与集合地点",ct_addr_v:"印度尼西亚巴厘岛卡兰加森，阿梅德海滩路",
+    ct_wa_t:"WhatsApp",ct_em_t:"电子邮箱",ct_ig_t:"Instagram",ct_hr_t:"营业时间",ct_hr_v:"每天 07:00 – 18:00（西印尼时间）",ct_btn:"立即预订",
+    foot_desc:"巴厘岛高端水下摄影与摄像工作室，自2013年起记录难忘瞬间。",
+    foot_h1:"快速链接",foot_h2:"服务项目",foot_h3:"订阅通讯",foot_news_desc:"获取季节性技巧与优惠，直接发送到您的邮箱。",foot_email_ph:"您的邮箱",foot_sub:"订阅",
+    foot_copy:"© 2026 Deep Frame Bali. 保留所有权利。",foot_priv:"隐私政策",foot_terms:"条款与条件",
+    fab_tip:"与我们聊天",
+    modal_title:"预订您的拍摄场次",modal_sub:"填写以下信息，我们将通过WhatsApp与您确认。",
+    f_name:"姓名",f_nat:"国籍",f_email:"电子邮箱",f_wa:"WhatsApp号码",f_date:"预定日期",f_time:"预定时间",f_pkg:"套餐",f_guest:"人数",f_hotel:"酒店名称",f_req:"特殊要求",f_promo:"优惠码（可选）",
+    f_agree_lbl:"我同意条款与条件以及隐私政策。",f_submit:"通过WhatsApp预订"
+  }
+};
+
+function applyLang(lang){
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang);
+  const dict = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-ph');
+    if(dict[key]) el.setAttribute('placeholder', dict[key]);
+  });
+  document.title = dict.meta_title;
+  document.querySelector('meta[name="description"]').setAttribute('content', dict.meta_desc);
+  document.querySelector('.lang-btn').textContent = lang==='id'?'🇮🇩':lang==='en'?'🇺🇸':'🇨🇳';
+  try{ localStorage.setItem('dfb_lang', lang); }catch(e){}
+}
+function setLang(lang){ applyLang(lang); document.getElementById('langMenu').classList.remove('open'); }
+function toggleLangMenu(){ document.getElementById('langMenu').classList.toggle('open'); }
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.lang-switch')) document.getElementById('langMenu').classList.remove('open');
+});
+(function initLang(){
+  let saved = 'id';
+  try{ saved = localStorage.getItem('dfb_lang') || 'id'; }catch(e){}
+  applyLang(saved);
+})();
+
+/* ===== Header scroll ===== */
+window.addEventListener('scroll', ()=>{
+  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY>40);
+});
+
+/* ===== Mobile nav (slide-in panel) ===== */
+function toggleMobileNav(){
+  const isOpen = document.getElementById('navList').classList.toggle('open');
+  document.getElementById('burgerBtn').classList.toggle('active', isOpen);
+  document.getElementById('mobileNavOverlay').classList.toggle('open', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+function closeMobileNav(){
+  document.getElementById('navList').classList.remove('open');
+  document.getElementById('burgerBtn').classList.remove('active');
+  document.getElementById('mobileNavOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('#navList a').forEach(a=>a.addEventListener('click', closeMobileNav));
+
+/* ===== Reveal on scroll ===== */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* ===== Portfolio filter ===== */
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('#masonryGrid .item').forEach(item=>{
+      item.style.display = (f==='all' || item.dataset.cat===f) ? 'block' : 'none';
+    });
+  });
+});
+
+/* ===== Lightbox ===== */
+function openLightbox(el){
+  const img = el.querySelector('img');
+  document.getElementById('lightboxImg').src = img.src.replace('w=800','w=1920').replace('q=85','q=90');
+  document.getElementById('lightboxImg').alt = img.alt;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+
+/* ===== FAQ accordion ===== */
+function toggleFaq(el){
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen) item.classList.add('open');
+}
+
+/* ===== Booking Modal ===== */
+function openModal(){ document.getElementById('modalOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('modalOverlay').addEventListener('click', e=>{ if(e.target.id==='modalOverlay') closeModal(); });
+
+document.getElementById('bookingForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  const now = new Date().toLocaleString();
+  const msg =
+`NEW UNDERWATER PHOTOSHOOT BOOKING
+
+Full Name: ${v('f_name')}
+Nationality: ${v('f_nat')}
+Email: ${v('f_email')}
+WhatsApp: ${v('f_wa')}
+Preferred Date: ${v('f_date')}
+Preferred Time: ${v('f_time')}
+Package: ${v('f_pkg')}
+Guests: ${v('f_guest')}
+Hotel: ${v('f_hotel')}
+Special Request: ${v('f_req')}
+Promo Code: ${v('f_promo')}
+Booking Time: ${now}`;
+  const url = 'https://wa.me/6287862770959?text=' + encodeURIComponent(msg);
+  window.open(url, '_blank');
+  closeModal();
+});
+</script>
+</body>
+</html>
